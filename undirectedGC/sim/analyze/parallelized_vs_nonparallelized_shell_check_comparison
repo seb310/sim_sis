@@ -1,0 +1,86 @@
+#####################################################################################
+# first the non-paralelized
+#####################################################################################
+
+python3 shell_check.py 
+Using graph:
+/home/lnf/Desktop/00_sim_SI/SIsimUNDIRECTED20260604163133/Graphs/graph_ER_undirected_instanceNo0000_N1000_Nconnected1000_k5.0_k_max_12_k_cutoff_20_SIsimUNDIRECTED20260604163133.npz
+Time to compute shell-3 nodes for all N = 1000 nodes: 0.04220461845397949 seconds
+Found 1000 total full_process files.
+Found 1000 full process files for instanceNo0000.
+Using curve file:
+/home/lnf/Desktop/00_sim_SI/SIsimUNDIRECTED20260604163133/Curves/curves_instanceNo0000_Nprocesses1000_N1000_Nconnected1000_k5.0_k_max_12_k_cutoff_20_SIsimUNDIRECTED20260604163133.npz
+
+Matched curve time
+------------------
+approx_time          = 0.3
+curve_idx            = 7
+matched_curve_time   = 0.28022417934347477
+curve mean_s         = 0.9612209999999999
+curve var_s          = 0.00024741557457457435
+
+Loaded snapshots matched under curve time
+----------------------------------------
+Loaded 1000 snapshots.
+Skipped 0 processes because matched_curve_time was before their first time.
+matched_curve_time = 0.28022417934347477
+
+Snapshot statistics at last raw time <= matched curve time
+----------------------------------------------------------
+mean_S_from_snapshots = 961.221
+var_S_from_snapshots  = 247.4155745745745
+
+Comparison
+--------------------------------------
+(curve_mean_s*N-mean_S_from_snapshots)/mean_S_from_snapshots = -1.182733603631381731e-16
+(curve_var_s*N-var_S_from_snapshots)/var_S_from_snapshots = -5.743718737042827109e-16
+mean_SshellnSI for shell_n = 3 and N = 1000: 47225.17
+var_SshellnSI for shell_n = 3 and N = 1000: 329239969.74284285
+Full time =  238.1373291015625
+
+#####################################################################################
+# below is the paralelized
+#####################################################################################
+
+python3 shell_check_parallelized.py
+Using graph:
+/home/lnf/Desktop/00_sim_SI/SIsimUNDIRECTED20260604163133/Graphs/graph_ER_undirected_instanceNo0000_N1000_Nconnected1000_k5.0_k_max_12_k_cutoff_20_SIsimUNDIRECTED20260604163133.npz
+Time to compute shell-3 nodes for all N = 1000 nodes: 0.04128527641296387 seconds
+Found 1000 total full_process files.
+Loading first 1000 full_process files for instanceNo0000, matching curve tag Nprocesses1000.
+Using curve file:
+/home/lnf/Desktop/00_sim_SI/SIsimUNDIRECTED20260604163133/Curves/curves_instanceNo0000_Nprocesses1000_N1000_Nconnected1000_k5.0_k_max_12_k_cutoff_20_SIsimUNDIRECTED20260604163133.npz
+
+Matched curve time
+------------------
+approx_time          = 0.3
+curve_idx            = 7
+matched_curve_time   = 0.28022417934347477
+curve mean_S         = 961.2209999999999
+curve var_S          = 247.41557457457435
+
+Parallel computation using 15 workers for 1000 full_process files.
+Parallel snapshot + SshellnSI computation time = 1.1990158557891846 seconds
+
+Loaded snapshots matched under curve time
+----------------------------------------
+Loaded 1000 snapshots.
+Skipped 0 processes because matched_curve_time was before their first time.
+matched_curve_time = 0.28022417934347477
+
+Snapshot statistics at last raw time <= matched curve time
+----------------------------------------------------------
+mean_S_from_snapshots = 961.221
+var_S_from_snapshots  = 247.4155745745745
+
+Comparison
+--------------------------------------
+(curve_mean_s*N - mean_S_from_snapshots)/mean_S_from_snapshots = -1.182733603631381731e-16
+(curve_var_s*N**2 - var_S_from_snapshots)/var_S_from_snapshots = -5.743718737042827109e-16
+
+SshellnSI statistics
+--------------------
+mean_SshellnSI for shell_n = 3 and N = 1000: 47225.17
+var_SshellnSI for shell_n = 3 and N = 1000: 329239969.74284285
+
+Full time =  1.249579668045044
